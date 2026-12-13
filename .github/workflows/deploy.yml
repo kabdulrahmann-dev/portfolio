@@ -25,7 +25,7 @@ jobs:
       - name: Unpack the built site
         run: |
           mkdir -p site
-          unzip -q khaled-portfolio-web.zip -d site
+          unzip -q *.zip -d site
           ls -la site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
