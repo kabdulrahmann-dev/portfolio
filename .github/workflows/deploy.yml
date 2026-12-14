@@ -22,21 +22,25 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Normalize the site bundle name
         run: |
           set -e
-          if [ -f "1-khaled-portfolio-web.zip" ]; then
+          BUNDLE=$(for f in *.zip; do printf '%s %s\n' "$(git log -1 --format=%ct -- "$f")" "$f"; done | sort -rn | head -n1 | cut -d' ' -f2-)
+          echo "Newest bundle: $BUNDLE"
+          if [ "$BUNDLE" != "site.zip" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git mv "1-khaled-portfolio-web.zip" site.zip
+            git mv -f "$BUNDLE" site.zip
             git commit -m "Rename site bundle to site.zip"
             git push origin HEAD:main
           fi
       - name: Unpack the built site
         run: |
           mkdir -p site
-          unzip -q *.zip -d site
-          ls -la site
+          unzip -q site.zip -d site
+          ls -la site/cv
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
