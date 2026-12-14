@@ -28,7 +28,8 @@ jobs:
           unzip -q site.zip -d site
       - name: Install the current CV
         run: |
-          cp cv/Khaled_Abdulrahman_Ali_CV.pdf site/cv/Khaled_Abdulrahman_Ali_CV.pdf
+          ls -la cv/
+          cp cv/*.pdf site/cv/Khaled_Abdulrahman_Ali_CV.pdf
           ls -la site/cv
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
